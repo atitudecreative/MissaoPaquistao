@@ -410,3 +410,7 @@ section:not([class])+section:not([class]){padding-top:0}
 .duo{padding-bottom:0}.duo .badge{bottom:-18px}
 .duo figure:first-child img{object-position:62% 20%}
 @media(max-width:600px){.ph2~section .tm.keep .media.photo::before{inset:14px -12px -14px 12px}}
+/* números dos cards cabem sempre na largura do card */
+.st{container-type:inline-size}
+.st b{font-size:min(clamp(48px,5vw,72px),30cqi)}
+.st b small{font-size:.48em}.st b .pre{margin-right:.22em}.st b .suf{margin-left:.2em}

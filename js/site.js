@@ -17,15 +17,15 @@
 
   // contadores
   const nums = [...document.querySelectorAll('[data-count]')];
-  const fmt = (n, el) => (el.dataset.pre || '') + Math.round(n).toLocaleString('pt-BR') + (el.dataset.suf || '');
-  nums.forEach(el => { el.textContent = fmt(+el.dataset.count, el); });
+  const fmt = (n, el) => { const pre = (el.dataset.pre || '').trim(), suf = el.dataset.suf || ''; return (pre ? `<small class="pre">${pre}</small>` : '') + Math.round(n).toLocaleString('pt-BR') + (suf.startsWith(' ') ? `<small class="suf">${suf.trim()}</small>` : suf); };
+  nums.forEach(el => { el.innerHTML = fmt(+el.dataset.count, el); });
   if (nums.length) {
     const countIO = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target, v = +el.dataset.count, t0 = performance.now();
       countIO.unobserve(el);
       if (reduce) return;
-      const step = t => { const p = Math.min(1, (t - t0) / 1600); el.textContent = fmt(v * (1 - (1 - p) ** 3), el); if (p < 1) requestAnimationFrame(step); };
+      const step = t => { const p = Math.min(1, (t - t0) / 1600); el.innerHTML = fmt(v * (1 - (1 - p) ** 3), el); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }), {threshold: .4});
     nums.forEach(el => countIO.observe(el));
